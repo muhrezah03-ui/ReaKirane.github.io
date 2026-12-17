@@ -1,362 +1,193 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS Gaming Server</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #090914;
-    color: white;
-    display: flex;
-}
-
-/* SIDEBAR */
-.sidebar {
-    width: 240px;
-    height: 100vh;
-    background: #111122;
-    padding: 25px;
-    position: fixed;
-    border-right: 1px solid #292944;
-}
-
-.logo {
-    color: #a855f7;
-    font-size: 23px;
-    font-weight: bold;
-    margin-bottom: 40px;
-}
-
-.sidebar a {
-    display: block;
-    color: #aaa;
-    text-decoration: none;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    transition: 0.3s;
-}
-
-.sidebar a:hover,
-.sidebar a.active {
-    background: #7028c7;
-    color: white;
-}
-
-/* MAIN */
-.main {
-    margin-left: 240px;
-    padding: 30px;
-    width: calc(100% - 240px);
-}
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-    gap: 15px;
-}
-
-.header h1 {
-    font-size: 28px;
-}
-
-.header p {
-    color: #888;
-    margin-top: 8px;
-}
-
-.profile {
-    background: #1c1c35;
-    padding: 12px 18px;
-    border-radius: 12px;
-    color: #c084fc;
-}
-
-/* STATUS */
-.status {
-    background: linear-gradient(120deg, #36116d, #101c45);
-    padding: 30px;
-    border-radius: 18px;
-    margin-bottom: 25px;
-    border: 1px solid #7434c7;
-}
-
-.status h2 {
-    font-size: 25px;
-    margin-bottom: 12px;
-}
-
-.online {
-    color: #4ade80;
-    font-weight: bold;
-}
-
-/* CARDS */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.card {
-    background: #151529;
-    border: 1px solid #292944;
-    border-radius: 15px;
-    padding: 22px;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #a855f7;
-    box-shadow: 0 0 15px #7028c755;
-}
-
-.card p {
-    color: #999;
-    font-size: 14px;
-}
-
-.card h2 {
-    margin-top: 15px;
-    font-size: 28px;
-    color: #c084fc;
-}
-
-.progress {
-    height: 8px;
-    background: #292944;
-    border-radius: 10px;
-    margin-top: 15px;
-    overflow: hidden;
-}
-
-.bar {
-    height: 100%;
-    background: linear-gradient(90deg, #7c3aed, #06b6d4);
-    border-radius: 10px;
-}
-
-/* CONTENT */
-.content {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 20px;
-}
-
-.panel {
-    background: #151529;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #292944;
-}
-
-.panel h3 {
-    margin-bottom: 20px;
-}
-
-.activity {
-    padding: 15px 0;
-    border-bottom: 1px solid #292944;
-    color: #aaa;
-}
-
-.activity span {
-    color: #4ade80;
-}
-
-.server-info p {
-    color: #aaa;
-    margin-bottom: 18px;
-}
-
-.server-info strong {
-    color: white;
-}
-
-/* BUTTON */
-button {
-    background: #9333ea;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 15px;
-}
-
-button:hover {
-    background: #7e22ce;
-}
-
-footer {
-    text-align: center;
-    color: #666;
-    margin-top: 35px;
-    font-size: 13px;
-}
-
-/* RESPONSIVE */
-@media(max-width: 900px) {
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biodata | Muh Rezah</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    .content {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width: 600px) {
-    .sidebar {
-        width: 65px;
-        padding: 10px 5px;
-    }
-
-    .logo {
-        font-size: 10px;
-        text-align: center;
+    body {
+      background-color: #0d1117;
+      color: #c9d1d9;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
     }
 
-    .sidebar a {
-        font-size: 11px;
-        padding: 12px 3px;
-        text-align: center;
+    .card {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 32px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
-    .main {
-        margin-left: 65px;
-        padding: 15px;
-        width: calc(100% - 65px);
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    .header h1 {
-        font-size: 20px;
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #58a6ff, #1f6feb);
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 700;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 16px;
+      letter-spacing: 1px;
     }
 
-    .cards {
-        grid-template-columns: 1fr;
+    h1 {
+      color: #f0f6fc;
+      font-size: 24px;
+      margin-bottom: 6px;
     }
-}
-</style>
+
+    .subtitle {
+      color: #8b949e;
+      font-size: 14px;
+    }
+
+    .info-list {
+      list-style: none;
+      border-top: 1px solid #30363d;
+      padding-top: 16px;
+      margin-bottom: 24px;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #21262d;
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .label {
+      color: #8b949e;
+      flex-shrink: 0;
+    }
+
+    .value {
+      color: #f0f6fc;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .skills-title {
+      font-size: 13px;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      background-color: #21262d;
+      border: 1px solid #30363d;
+      color: #58a6ff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .btn-github {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #238636;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-github:hover {
+      background-color: #2ea043;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #6e7681;
+    }
+  </style>
 </head>
-
 <body>
-
-<div class="sidebar">
-    <div class="logo">NEXUS</div>
-    <a href="#" class="active">🏠 Dashboard</a>
-    <a href="#">🖥 Server</a>
-    <a href="#">🎮 Players</a>
-    <a href="#">📊 Statistics</a>
-    <a href="#">⚙ Settings</a>
-</div>
-
-<div class="main">
-
+  <div class="card">
     <div class="header">
-        <div>
-            <h1>Gaming Dashboard</h1>
-            <p>Welcome to NEXUS Server Management</p>
-        </div>
-        <div class="profile">👤 Admin</div>
+      <div class="avatar">MR</div>
+      <h1>Muh Rezah</h1>
+      <p class="subtitle">Mahasiswa Teknik Elektro &bull; Semester 1</p>
     </div>
 
-    <div class="status">
-        <h2>🚀 NEXUS GAME SERVER</h2>
-        <p>Status: <span class="online">● ONLINE</span></p>
-        <p>Server berjalan dengan normal.</p>
-        <button onclick="alert('Server berhasil diperiksa!')">
-            Check Server
-        </button>
+    <ul class="info-list">
+      <li>
+        <span class="label">Nama Lengkap</span>
+        <span class="value">Muh Rezah</span>
+      </li>
+      <li>
+        <span class="label">NIM</span>
+        <span class="value">261171010</span>
+      </li>
+      <li>
+        <span class="label">Program Studi</span>
+        <span class="value">Teknik Elektro</span>
+      </li>
+      <li>
+        <span class="label">Domisili</span>
+        <span class="value">Parepare, Sulawesi Selatan</span>
+      </li>
+      <li>
+        <span class="label">GitHub</span>
+        <span class="value">@muhrezah03-ui</span>
+      </li>
+    </ul>
+
+    <div class="skills-title">Minat &amp; Materi</div>
+    <div class="skills">
+      <span class="badge">C++</span>
+      <span class="badge">Sistem Digital</span>
+      <span class="badge">HTML / CSS</span>
+      <span class="badge">JavaScript</span>
+      <span class="badge">Userscript / Extension</span>
     </div>
 
-    <div class="cards">
-
-        <div class="card">
-            <p>CPU Usage</p>
-            <h2>45%</h2>
-            <div class="progress">
-                <div class="bar" style="width:45%"></div>
-            </div>
-        </div>
-
-        <div class="card">
-            <p>RAM Usage</p>
-            <h2>68%</h2>
-            <div class="progress">
-                <div class="bar" style="width:68%"></div>
-            </div>
-        </div>
-
-        <div class="card">
-            <p>Storage</p>
-            <h2>32%</h2>
-            <div class="progress">
-                <div class="bar" style="width:32%"></div>
-            </div>
-        </div>
-
-        <div class="card">
-            <p>Players Online</p>
-            <h2 id="players">128</h2>
-            <p>Active Players</p>
-        </div>
-
-    </div>
-
-    <div class="content">
-
-        <div class="panel">
-            <h3>📡 Server Activity</h3>
-
-            <div class="activity">
-                <span>●</span> Server successfully started
-            </div>
-
-            <div class="activity">
-                <span>●</span> Database connection established
-            </div>
-
-            <div class="activity">
-                <span>●</span> 128 players connected
-            </div>
-
-            <div class="activity">
-                <span>●</span> System running normally
-            </div>
-        </div>
-
-        <div class="panel server-info">
-            <h3>🖥 Server Information</h3>
-
-            <p>Server Name: <strong>NEXUS Gaming</strong></p>
-            <p>IP Address: <strong>192.168.1.100</strong></p>
-            <p>Port: <strong>8080</strong></p>
-            <p>Location: <strong>Indonesia</strong></p>
-            <p>Status: <strong style="color:#4ade80">Online</strong></p>
-        </div>
-
-    </div>
+    <a href="https://github.com/muhrezah03-ui" target="_blank" class="btn-github">
+      Kunjungi Profil GitHub
+    </a>
 
     <footer>
-        © 2026 NEXUS Gaming Server | All Rights Reserved
+      &copy; 2026 Muh Rezah
     </footer>
-
-</div>
-
+  </div>
 </body>
 </html>
